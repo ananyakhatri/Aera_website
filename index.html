@@ -236,6 +236,47 @@ dd{margin:2px 0 0;color:var(--ink2);font-size:1rem}
 .beats .turn h3{color:var(--green)}
 @media (max-width:980px){.gapgrid{grid-template-columns:1fr;gap:36px}}
 
+
+/* shell with side menu */
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:var(--deep);color:#E9F6EE;display:flex;flex-direction:column;padding:32px 22px 28px;z-index:30;overflow-y:auto}
+.sidebar .mark,.topbar .mark{color:#fff}
+.sidebar .mark{padding:0 10px}
+.side-nav{display:flex;flex-direction:column;gap:4px;margin-top:44px}
+.side-nav a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:12px;color:#BDD6C6;text-decoration:none;font-weight:600;font-size:1.05rem;position:relative;transition:background .2s,color .2s}
+.side-nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.side-nav a[aria-current=page]{background:rgba(52,194,122,.16);color:#fff}
+.side-nav a[aria-current=page]::before{content:"";position:absolute;left:-22px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--leaf)}
+.side-foot{margin-top:auto;padding-top:28px}
+.side-foot .btn{width:100%}
+.side-meta{margin-top:18px;padding:0 4px;font-size:.88rem;line-height:1.6;color:#8FB09E;overflow-wrap:anywhere}
+.content{min-width:0;display:flex;flex-direction:column}
+.content main{flex:1}
+.topbar{display:none}
+.scrim{position:fixed;inset:0;background:rgba(5,16,11,.55);z-index:25}
+.page{display:none}
+.page.active{display:block;animation:pgin .4s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(8px)}}
+.ctaband{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.ctaband h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:680}
+.ctaband p{margin-top:10px;color:var(--ink2);font-size:1.1rem;max-width:30em}
+#cta{padding:80px 0}
+.content .wrap{max-width:1040px}
+.lines{top:28px}
+.rec{top:28px}
+html{scroll-padding-top:20px}
+@media (max-width:900px){
+  html{scroll-padding-top:80px}
+  .shell{grid-template-columns:1fr}
+  .topbar{display:flex;position:sticky;top:0;z-index:20;height:64px;align-items:center;justify-content:space-between;padding:0 20px;background:var(--deep)}
+  .topbar .mark b{font-size:25px}
+  .menubtn{background:transparent;border:2px solid #3C5A4A;color:#fff;border-radius:99px;padding:8px 20px;font-family:var(--body);font-size:16px;font-weight:600;cursor:pointer;min-height:44px}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);height:auto;transform:translateX(-102%);transition:transform .3s ease;box-shadow:0 0 40px rgba(0,0,0,.4)}
+  .sidebar.open{transform:none}
+  .side-nav a[aria-current=page]::before{left:-22px}
+  .lines{top:auto}
+}
+
 /* contact */
 .contact{background:var(--deep);color:#E9F6EE}
 .contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px;align-items:start}
@@ -293,24 +334,37 @@ footer strong{color:#fff}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="nav">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="AERA, home">
-      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0F2A1E" stroke-width="2"/><circle cx="15" cy="15" r="6.5" fill="none" stroke="#1F7A4D" stroke-width="2"/><circle cx="15" cy="15" r="2.6" fill="#34C27A"/></svg>
-      <b>aera</b>
-    </a>
-    <nav aria-label="Main">
-      <a href="#practice">Services</a>
-      <a href="#story">Our story</a>
-      <a href="#team">Team</a>
-      <a href="#cases">Case studies</a>
-      <a class="btn btn-primary" href="#contact">Request a quote</a>
-    </nav>
-  </div>
+<div class="topbar">
+  <a class="mark" href="#top" aria-label="AERA, home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="6.5" fill="none" stroke="#34C27A" stroke-width="2"/><circle cx="15" cy="15" r="2.6" fill="#34C27A"/></svg>
+    <b>aera</b>
+  </a>
+  <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
 </div>
+<div class="scrim" id="scrim" hidden></div>
 
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="Site">
+  <a class="mark" href="#top" aria-label="AERA, home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="6.5" fill="none" stroke="#34C27A" stroke-width="2"/><circle cx="15" cy="15" r="2.6" fill="#34C27A"/></svg>
+    <b>aera</b>
+  </a>
+  <nav class="side-nav" aria-label="Main">
+    <a href="#top" data-page="home"><span>Home</span></a>
+    <a href="#practice" data-page="services"><span>Services</span></a>
+    <a href="#cases" data-page="work"><span>Case studies</span></a>
+    <a href="#story" data-page="about"><span>About</span></a>
+    <a href="#contact" data-page="contact"><span>Contact</span></a>
+  </nav>
+  <div class="side-foot">
+    <a class="btn btn-light" href="#contact">Request a quote</a>
+    <p class="side-meta">ananyakhatri3@gmail.com<br>+91 85916 97649<br>Goregaon, Mumbai - 400097</p>
+  </div>
+</aside>
+
+<div class="content">
 <main id="main">
-
+  <div class="page" id="page-home" data-name="home">
 <div class="hero" id="top">
   <div class="wrap">
     <div>
@@ -354,33 +408,6 @@ footer strong{color:#fff}
   </div>
 </section>
 
-<section class="band" id="practice" aria-labelledby="practice-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="practice-h">Choose the gap you are facing</h2>
-      <p>Each line of work answers a different question. Every engagement has a fixed scope and a written quote before any work begins.</p>
-    </div>
-    <div class="practice">
-      <div class="lines" role="tablist" aria-orientation="vertical" aria-label="Lines of work" id="lines"></div>
-      <div class="pane" id="pane" role="tabpanel" aria-live="polite"></div>
-    </div>
-    <p class="note fine"><strong>Starter</strong> is a short, focused piece of work. <strong>Project</strong> is a defined engagement of several weeks. <strong>Programme</strong> is a larger or ongoing commitment. Quotes depend on scope, team size and complexity, and exclude applicable taxes, third-party software and implementation costs.</p>
-  </div>
-</section>
-
-<section id="start" aria-labelledby="start-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="start-h">Not sure which gap is yours?</h2>
-      <p>Choose the sentence closest to what you are facing. We will show you the engagement we would suggest.</p>
-    </div>
-    <div class="choose">
-      <div class="opts" id="opts"></div>
-      <div class="rec" id="rec" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="how" aria-labelledby="how-h">
   <div class="wrap">
     <div class="sec-head">
@@ -396,6 +423,58 @@ footer strong{color:#fff}
   </div>
 </section>
 
+<section class="band" id="cta" aria-labelledby="cta-h">
+  <div class="wrap ctaband">
+    <div><h2 id="cta-h">Tell us where it stalled.</h2><p>Share what was launched and what did not change. We reply with a short scope and a written quote.</p></div>
+    <a class="btn btn-primary" href="#contact">Request a quote</a>
+  </div>
+</section>
+  </div>
+
+  <div class="page" id="page-services" data-name="services">
+<section id="practice" aria-labelledby="practice-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="practice-h">Choose the gap you are facing</h2>
+      <p>Each line of work answers a different question. Every engagement has a fixed scope and a written quote before any work begins.</p>
+    </div>
+    <div class="practice">
+      <div class="lines" role="tablist" aria-orientation="vertical" aria-label="Lines of work" id="lines"></div>
+      <div class="pane" id="pane" role="tabpanel" aria-live="polite"></div>
+    </div>
+    <p class="note fine"><strong>Starter</strong> is a short, focused piece of work. <strong>Project</strong> is a defined engagement of several weeks. <strong>Programme</strong> is a larger or ongoing commitment. Quotes depend on scope, team size and complexity, and exclude applicable taxes, third-party software and implementation costs.</p>
+  </div>
+</section>
+
+<section class="band" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="start-h">Not sure which gap is yours?</h2>
+      <p>Choose the sentence closest to what you are facing. We will show you the engagement we would suggest.</p>
+    </div>
+    <div class="choose">
+      <div class="opts" id="opts"></div>
+      <div class="rec" id="rec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+  </div>
+
+  <div class="page" id="page-work" data-name="work">
+<section class="band" id="cases" aria-labelledby="cases-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="cases-h">Where this has played out</h2>
+      <p>Each one is labelled by what it is: work delivered, research, a project built to learn, or an idea in development.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter case studies" id="filters"></div>
+    <div class="cases" id="cases-grid"></div>
+    <p class="note fine">Client details are kept general. Applied projects and ideas are not client work, and no results are claimed for them.</p>
+  </div>
+</section>
+  </div>
+
+  <div class="page" id="page-about" data-name="about">
 <section id="story" aria-labelledby="story-h">
   <div class="wrap">
     <div class="story">
@@ -447,32 +526,9 @@ footer strong{color:#fff}
     <p class="note" style="margin-top:44px;max-width:44em">Facilitators, analysts and researchers who share this approach are welcome to write to us about collaborating.</p>
   </div>
 </section>
-
-<section class="band" id="cases" aria-labelledby="cases-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="cases-h">Where this has played out</h2>
-      <p>Each one is labelled by what it is: work delivered, research, a project built to learn, or an idea in development.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Filter case studies" id="filters"></div>
-    <div class="cases" id="cases-grid"></div>
-    <p class="note fine">Client details are kept general. Applied projects and ideas are not client work, and no results are claimed for them.</p>
   </div>
-</section>
 
-<section id="faq" aria-labelledby="faq-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="faq-h">Before you ask</h2></div>
-    <div class="faq">
-      <details><summary>Is AERA only about AI?</summary><p>No. AI is one of the changes organisations are managing. We also design training, run customer research, and help with strategy and operating models.</p></details>
-      <details><summary>How does a quote work?</summary><p>Tell us what you are working on. We reply with a written scope, timeline and fee. Taxes and third-party costs are shown separately. The first 30-minute conversation is free.</p></details>
-      <details><summary>Who will work with us?</summary><p>Ananya Khatri leads every engagement, from the first call to the final handover. She starts with your requirements, and depending on what the work needs, specialist consultants join on a need basis.</p></details>
-      <details><summary>Can we start small?</summary><p>Yes. The AI Opportunity Diagnostic is a five-day starter engagement, and training can begin with a single workshop.</p></details>
-      <details><summary>Do you work with clients outside India?</summary><p>Yes. We work with clients in India and abroad, remotely or on site depending on the engagement.</p></details>
-    </div>
-  </div>
-</section>
-
+  <div class="page" id="page-contact" data-name="contact">
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="grid">
@@ -503,14 +559,29 @@ footer strong{color:#fff}
     </div>
   </div>
 </section>
-</main>
 
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="faq-h">Before you ask</h2></div>
+    <div class="faq">
+      <details><summary>Is AERA only about AI?</summary><p>No. AI is one of the changes organisations are managing. We also design training, run customer research, and help with strategy and operating models.</p></details>
+      <details><summary>How does a quote work?</summary><p>Tell us what you are working on. We reply with a written scope, timeline and fee. Taxes and third-party costs are shown separately. The first 30-minute conversation is free.</p></details>
+      <details><summary>Who will work with us?</summary><p>Ananya Khatri leads every engagement, from the first call to the final handover. She starts with your requirements, and depending on what the work needs, specialist consultants join on a need basis.</p></details>
+      <details><summary>Can we start small?</summary><p>Yes. The AI Opportunity Diagnostic is a five-day starter engagement, and training can begin with a single workshop.</p></details>
+      <details><summary>Do you work with clients outside India?</summary><p>Yes. We work with clients in India and abroad, remotely or on site depending on the engagement.</p></details>
+    </div>
+  </div>
+</section>
+  </div>
+</main>
 <footer>
   <div class="wrap">
     <p><strong>AERA Consulting</strong><br>Ananya Khatri, Founder and CEO<br>Goregaon, Mumbai - 400097<br>Working with clients in India and abroad.<br><a href="mailto:ananyakhatri3@gmail.com" style="color:#fff">ananyakhatri3@gmail.com</a> &nbsp; <a href="tel:+918591697649" style="color:#fff">+91 85916 97649</a></p>
     <p><strong>AERA Intelligence</strong><br>Research in progress on personal attention and awareness. Not a product yet.</p>
   </div>
 </footer>
+</div>
+</div>
 
 <script>
 (function(){
@@ -789,6 +860,56 @@ document.getElementById("copy-btn").addEventListener("click",function(){
   try{navigator.clipboard.writeText(document.getElementById("sent-body").textContent).then(function(){note.textContent="Copied.";},function(){note.textContent="Copying was blocked. Select the text above and copy it.";});}
   catch(x){note.textContent="Copying was blocked. Select the text above and copy it.";}
 });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var pages=[].slice.call(document.querySelectorAll(".page"));
+  var links=[].slice.call(document.querySelectorAll(".side-nav a"));
+  var sidebar=document.getElementById("sidebar"), btn=document.getElementById("menubtn"), scrim=document.getElementById("scrim");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var current=null;
+  var TITLES={home:"AERA Consulting",services:"Services | AERA Consulting",work:"Case studies | AERA Consulting",about:"About | AERA Consulting",contact:"Request a quote | AERA Consulting"};
+  function setMenu(open){
+    sidebar.classList.toggle("open",open);
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    scrim.hidden=!open;
+  }
+  btn.addEventListener("click",function(){setMenu(!sidebar.classList.contains("open"));});
+  scrim.addEventListener("click",function(){setMenu(false);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sidebar.classList.contains("open")){setMenu(false);btn.focus();}});
+  function route(){
+    var id=decodeURIComponent((location.hash||"").replace(/^#/,""))||"top";
+    var el=document.getElementById(id)||document.getElementById("top");
+    var page=el.closest(".page")||pages[0];
+    var changed=page!==current;
+    if(changed){
+      pages.forEach(function(p){p.classList.toggle("active",p===page);});
+      current=page;
+      var name=page.getAttribute("data-name");
+      links.forEach(function(a){if(a.getAttribute("data-page")===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+      document.title=TITLES[name]||document.title;
+      window.dispatchEvent(new Event("resize"));
+    }
+    var first=page.querySelector("section, .hero");
+    var isTop=(el===first)||el.id==="top"||el.contains(first);
+    if(changed||isTop) window.scrollTo(0,0);
+    if(!isTop){
+      requestAnimationFrame(function(){el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});});
+    }
+    setMenu(false);
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a[href^='#']");
+    if(!a) return;
+    var h=a.getAttribute("href");
+    if(h==="#"||h.length<2) return;
+    if(("#"+(location.hash||"").replace(/^#/,""))===h){e.preventDefault();route();}
+  });
+  window.addEventListener("hashchange",route);
+  route();
 })();
 </script>
 </body>
