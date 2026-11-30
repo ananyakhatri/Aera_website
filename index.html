@@ -406,6 +406,7 @@ footer strong{color:#fff}
     <a href="#practice" data-page="services"><span>Services</span></a>
     <a href="#cases" data-page="work"><span>Case studies</span></a>
     <a href="#clients" data-page="clients"><span>Clients</span></a>
+    <a href="#voices" data-page="voices"><span>What people say</span></a>
     <a href="#story" data-page="about"><span>About</span></a>
     <a href="#contact" data-page="contact"><span>Contact</span></a>
   </nav>
@@ -581,6 +582,10 @@ footer strong{color:#fff}
   </div>
 </section>
 
+
+  </div>
+
+  <div class="page" id="page-voices" data-name="voices">
 <section id="voices" aria-labelledby="voices-h">
   <div class="wrap">
     <div class="sec-head">
@@ -588,8 +593,7 @@ footer strong{color:#fff}
       <p>Words from managers, senior colleagues and advisors Ananya has worked with, quoted from their LinkedIn recommendations.</p>
     </div>
     <div class="quotes">
-      <figure class="quote big"><blockquote><p>It’s rare to find someone who balances high-level strategic thinking with such a grounded, ‘roll-up-your-sleeves’ attitude.</p></blockquote><figcaption><b>Aniket Jadhav</b><span>People Analytics Leader, Capgemini Invent</span><em>Managed Ananya directly, February 2026</em></figcaption></figure>
-      <figure class="quote "><blockquote><p>Her attention to detail, focus on the task at hand, and leadership in driving others to action have made her an integral part of all of our projects.</p></blockquote><figcaption><b>Jonathan Rigaud, MBA</b><span>Technology Transformation Executive</span><em>Senior colleague on client projects, April 2023</em></figcaption></figure><figure class="quote "><blockquote><p>I was impressed with how she was able to coordinate and liaise large, matrix teams to drive a complete understanding of the business and technical requirements.</p></blockquote><figcaption><b>Alexander McGrath</b><span>Product Management Leader and Technical Consultant, payments</span><em>Senior colleague, October 2022</em></figcaption></figure><figure class="quote "><blockquote><p>Her rich experience as a trainer and ability to execute tasks helped us a lot in our time sensitive projects. She’s an innovative thinker and problem solver!</p></blockquote><figcaption><b>Ethan Duan</b><span>People Operations, Safety, Compliance and Risk Management</span><em>Worked with Ananya on the same team, September 2021</em></figcaption></figure><figure class="quote "><blockquote><p>Ananya herself displayed resilience and bounced back to “cross the goal-line.”</p></blockquote><figcaption><b>Maurice “Mo” Cayer, Ph.D.</b><span>HR, leadership and organisational development consultant and educator</span><em>Ananya’s MA thesis advisor, July 2022</em></figcaption></figure><figure class="quote "><blockquote><p>She is a gifted yoga instructor &amp; facilitator who brings compassion, clarity, and focus to any team or project.</p></blockquote><figcaption><b>Kailee Weir</b><em>LinkedIn recommendation, October 2021</em></figcaption></figure>
+      <figure class="quote big"><blockquote><p>Her attention to detail, focus on the task at hand, and leadership in driving others to action have made her an integral part of all of our projects.</p></blockquote><figcaption><b>Jonathan Rigaud, MBA</b><span>Technology Transformation Executive</span><em>Senior colleague on client projects, April 2023</em></figcaption></figure><figure class="quote"><blockquote><p>It’s rare to find someone who balances high-level strategic thinking with such a grounded, ‘roll-up-your-sleeves’ attitude.</p></blockquote><figcaption><b>Aniket Jadhav</b><span>People Analytics Leader, Capgemini Invent</span><em>Managed Ananya directly, February 2026</em></figcaption></figure><figure class="quote"><blockquote><p>I was impressed with how she was able to coordinate and liaise large, matrix teams to drive a complete understanding of the business and technical requirements.</p></blockquote><figcaption><b>Alexander McGrath</b><span>Product Management Leader and Technical Consultant, payments</span><em>Senior colleague, October 2022</em></figcaption></figure><figure class="quote"><blockquote><p>Her rich experience as a trainer and ability to execute tasks helped us a lot in our time sensitive projects. She’s an innovative thinker and problem solver!</p></blockquote><figcaption><b>Ethan Duan</b><span>People Operations, Safety, Compliance and Risk Management</span><em>Worked with Ananya on the same team, September 2021</em></figcaption></figure><figure class="quote"><blockquote><p>Ananya herself displayed resilience and bounced back to “cross the goal-line.”</p></blockquote><figcaption><b>Maurice “Mo” Cayer, Ph.D.</b><span>HR, leadership and organisational development consultant and educator</span><em>Ananya’s MA thesis advisor, July 2022</em></figcaption></figure><figure class="quote"><blockquote><p>She is a gifted yoga instructor &amp; facilitator who brings compassion, clarity, and focus to any team or project.</p></blockquote><figcaption><b>Kailee Weir</b><em>LinkedIn recommendation, October 2021</em></figcaption></figure>
     </div>
     <p class="note fine">Quotes are taken from public LinkedIn recommendations, shortened where marked, with the writers' names and roles as shown there.</p>
   </div>
@@ -998,7 +1002,7 @@ document.getElementById("copy-btn").addEventListener("click",function(){
   var sidebar=document.getElementById("sidebar"), btn=document.getElementById("menubtn"), scrim=document.getElementById("scrim");
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var current=null;
-  var TITLES={home:"AERA Consulting",services:"Services | AERA Consulting",work:"Case studies | AERA Consulting",about:"About | AERA Consulting",clients:"Clients | AERA Consulting",approach:"How we work | AERA Consulting",contact:"Request a quote | AERA Consulting"};
+  var TITLES={home:"AERA Consulting",services:"Services | AERA Consulting",work:"Case studies | AERA Consulting",about:"About | AERA Consulting",clients:"Clients | AERA Consulting",approach:"How we work | AERA Consulting",voices:"What people say | AERA Consulting",contact:"Request a quote | AERA Consulting"};
   function setMenu(open){
     sidebar.classList.toggle("open",open);
     btn.setAttribute("aria-expanded",open?"true":"false");
