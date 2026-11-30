@@ -79,7 +79,7 @@ p{margin:0}
 .aperture text{font-family:var(--body);font-size:15px;font-weight:600;fill:var(--ink)}
 
 /* sections */
-section{padding:104px 0}
+section{padding:88px 0}
 .sec-head{max-width:700px;margin-bottom:52px}
 .sec-head h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:680}
 .sec-head p{margin-top:16px;color:var(--ink2);font-size:1.12rem}
@@ -277,6 +277,57 @@ html{scroll-padding-top:20px}
   .lines{top:auto}
 }
 
+
+/* quotes and clients */
+.quotes{columns:2;column-gap:24px}
+.quotes.three{columns:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.quote{margin:0 0 24px;break-inside:avoid;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 28px 24px;border-left:4px solid var(--leaf)}
+.quotes.three .quote{margin:0}
+.quote blockquote{margin:0}
+.quote blockquote p{font-family:var(--display);font-weight:520;font-size:1.2rem;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)}
+.quote.big{background:var(--deep);border-color:var(--deep);border-left-color:var(--leaf);column-span:all;padding:36px 40px}
+.quote.big blockquote p{color:#fff;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.3;font-weight:560}
+.quote figcaption{margin-top:18px;display:grid;gap:2px;font-size:.96rem}
+.quote figcaption b{font-weight:700}
+.quote figcaption span{color:var(--ink2)}
+.quote figcaption em{font-style:normal;color:var(--green);font-size:.9rem;font-weight:600;margin-top:4px}
+.quote.big figcaption b{color:#fff}.quote.big figcaption span{color:#BDD6C6}.quote.big figcaption em{color:var(--leaf)}
+.more{margin-top:28px;font-weight:600}
+.more a{margin-right:18px}
+.clientgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.client{background:var(--ground);border:1px solid var(--line);border-radius:18px;padding:30px 28px 28px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.client::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,var(--green),var(--leaf))}
+.client:hover{border-color:var(--green)}
+.cname{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;letter-spacing:-0.02em;margin-top:6px}
+.ctag{margin:10px 0 14px;display:inline-block;background:var(--pale);color:var(--green);border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:600}
+.client p:last-child{color:var(--ink2);font-size:1rem}
+@media (max-width:1100px){.quotes.three{grid-template-columns:1fr}.clientgrid{grid-template-columns:1fr}}
+@media (max-width:780px){.quotes{columns:1}.quote.big{padding:26px 24px}}
+
+
+/* one-page home */
+#page-home .hero{padding:24px 0 16px}
+body.is-home footer{display:none}
+#page-home .strip{padding:20px 0}
+.trust{padding:0 0 20px}
+#page-home .hero h1{font-size:clamp(2rem,3.9vw,3.2rem)}
+#page-home .hero .lede{margin-top:18px;font-size:clamp(1.05rem,1.5vw,1.2rem)}
+#page-home .hero .ctas{margin-top:18px}
+#page-home .aperture{max-height:42vh}
+.trust{padding:0 0 28px}
+.trust-q{font-family:var(--display);font-size:1.15rem;line-height:1.4;max-width:46em;color:var(--ink);border-left:4px solid var(--leaf);padding-left:18px}
+.trust-q span{display:block;font-family:var(--body);font-size:.92rem;color:var(--ink2);margin-top:4px}
+.trust-w{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;color:var(--ink2);font-size:.95rem}
+.trust-w b{font-weight:600;color:var(--ink)}
+.trust-w a{font-weight:600;margin-left:6px}
+.mitgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.mitlist{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:0;border-top:2px solid var(--ink)}
+.mitlist li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.mitlist b{font-family:var(--display);font-size:1.2rem}
+.mitlist span{color:var(--ink2)}
+@media (max-width:900px){.mitgrid{grid-template-columns:1fr;gap:24px}}
+
+@media (min-width:901px) and (max-height:780px){#page-home .aperture{max-height:32vh}.trust-q{font-size:1rem}#page-home .hero .lede{margin-top:12px}}
 /* contact */
 .contact{background:var(--deep);color:#E9F6EE}
 .contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px;align-items:start}
@@ -351,8 +402,10 @@ footer strong{color:#fff}
   </a>
   <nav class="side-nav" aria-label="Main">
     <a href="#top" data-page="home"><span>Home</span></a>
+    <a href="#gap" data-page="approach"><span>How we work</span></a>
     <a href="#practice" data-page="services"><span>Services</span></a>
     <a href="#cases" data-page="work"><span>Case studies</span></a>
+    <a href="#clients" data-page="clients"><span>Clients</span></a>
     <a href="#story" data-page="about"><span>About</span></a>
     <a href="#contact" data-page="contact"><span>Contact</span></a>
   </nav>
@@ -372,7 +425,7 @@ footer strong{color:#fff}
       <p class="lede">New tools, new strategies, new training: organisations announce them every year, and the work carries on as before. AERA closes that gap. We start with how people actually think, decide and work, then design the change around them.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#start">Find where to start</a>
-        <a class="btn btn-ghost" href="#practice">See the work</a>
+        <a class="btn btn-ghost" href="#practice">See services</a>
       </div>
     </div>
     <div class="aperture" aria-hidden="true"><canvas id="orbit"></canvas></div>
@@ -391,6 +444,13 @@ footer strong{color:#fff}
   </div>
 </div>
 
+<div class="trust"><div class="wrap">
+    <p class="trust-w">Worked with <b>Indian Dental Association</b> <b>ALAN Electronic Systems</b> <b>Capgemini Invent</b> <a href="#clients">See clients</a> <a href="#gap">How we work</a></p>
+</div></div>
+
+  </div>
+
+  <div class="page" id="page-approach" data-name="approach">
 <section id="gap" aria-labelledby="gap-h">
   <div class="wrap">
     <div class="gapgrid">
@@ -420,6 +480,19 @@ footer strong{color:#fff}
       <li><h3>Design</h3><p>Plans, programmes, workflows and sessions shaped around what the first two steps found.</p></li>
       <li><h3>Embed</h3><p>Champions, a review rhythm and a handover, so the change holds after we leave.</p></li>
     </ol>
+  </div>
+</section>
+
+<section id="praise2" aria-labelledby="praise2-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="praise2-h">What people say</h2>
+      <p>Worked with: Indian Dental Association, ALAN Electronic Systems, Capgemini Invent.</p>
+    </div>
+    <div class="quotes three">
+      <figure class="quote "><blockquote><p>It’s rare to find someone who balances high-level strategic thinking with such a grounded, ‘roll-up-your-sleeves’ attitude.</p></blockquote><figcaption><b>Aniket Jadhav</b><span>People Analytics Leader, Capgemini Invent</span><em>Managed Ananya directly, February 2026</em></figcaption></figure><figure class="quote "><blockquote><p>Her attention to detail, focus on the task at hand, and leadership in driving others to action have made her an integral part of all of our projects.</p></blockquote><figcaption><b>Jonathan Rigaud, MBA</b><span>Technology Transformation Executive</span><em>Senior colleague on client projects, April 2023</em></figcaption></figure><figure class="quote "><blockquote><p>I was impressed with how she was able to coordinate and liaise large, matrix teams to drive a complete understanding of the business and technical requirements.</p></blockquote><figcaption><b>Alexander McGrath</b><span>Product Management Leader and Technical Consultant, payments</span><em>Senior colleague, October 2022</em></figcaption></figure>
+    </div>
+    <p class="more"><a href="#voices">Read more of what people say</a> &nbsp; <a href="#clients">See who we have worked with</a></p>
   </div>
 </section>
 
@@ -470,6 +543,55 @@ footer strong{color:#fff}
     <div class="filters" role="group" aria-label="Filter case studies" id="filters"></div>
     <div class="cases" id="cases-grid"></div>
     <p class="note fine">Client details are kept general. Applied projects and ideas are not client work, and no results are claimed for them.</p>
+  </div>
+</section>
+<section id="mit" aria-labelledby="mit-h">
+  <div class="wrap">
+    <div class="mitgrid">
+      <div>
+        <h2 id="mit-h">Applied data science portfolio</h2>
+        <p class="gl">Hands-on analytics projects from Ananya’s study with MIT Professional Education, written up as business problems, not code.</p>
+      </div>
+      <div>
+        <ul class="mitlist">
+          <li><b>FoodHub order analysis</b><span>Order data from a New York food-ordering platform turned into a business report: the problem, what the data shows and what to do next.</span></li>
+          <li><b>Customer segmentation and conversion models</b><span>Grouping customers by behaviour and ranking prospects by likelihood to act.</span></li>
+          <li><b>Risk prediction with explainability</b><span>Default-prediction models that show which factors drive the result.</span></li>
+        </ul>
+        <div class="ctas"><a class="btn btn-primary" href="#" id="mit-btn">Request the full portfolio</a></div>
+        <p class="note fine">These are learning projects, not client work, and no business results are claimed for them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+  </div>
+
+  <div class="page" id="page-clients" data-name="clients">
+<section class="band" id="clients" aria-labelledby="clients-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="clients-h">Where we have worked</h2>
+      <p>A selection of organisations and the work we did with them.</p>
+    </div>
+    <div class="clientgrid">
+      <article class="client"><p class="cname">Indian Dental Association</p><p class="ctag">Training engagement</p><p>A sales training programme for IDA’s new graduate sales team, with success measures agreed at the start.</p></article>
+      <article class="client"><p class="cname">ALAN Electronic Systems</p><p class="ctag">Training engagement</p><p>A hands-on workshop on using AI tools, designed for ALAN’s dealer network.</p></article>
+      <article class="client"><p class="cname">Capgemini Invent</p><p class="ctag">Former employer</p><p>Strategy and transformation consulting, including Voice of Consumer work and operating model design.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="voices" aria-labelledby="voices-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="voices-h">What people say</h2>
+      <p>Words from managers, senior colleagues and advisors Ananya has worked with, quoted from their LinkedIn recommendations.</p>
+    </div>
+    <div class="quotes">
+      <figure class="quote big"><blockquote><p>It’s rare to find someone who balances high-level strategic thinking with such a grounded, ‘roll-up-your-sleeves’ attitude.</p></blockquote><figcaption><b>Aniket Jadhav</b><span>People Analytics Leader, Capgemini Invent</span><em>Managed Ananya directly, February 2026</em></figcaption></figure>
+      <figure class="quote "><blockquote><p>Her attention to detail, focus on the task at hand, and leadership in driving others to action have made her an integral part of all of our projects.</p></blockquote><figcaption><b>Jonathan Rigaud, MBA</b><span>Technology Transformation Executive</span><em>Senior colleague on client projects, April 2023</em></figcaption></figure><figure class="quote "><blockquote><p>I was impressed with how she was able to coordinate and liaise large, matrix teams to drive a complete understanding of the business and technical requirements.</p></blockquote><figcaption><b>Alexander McGrath</b><span>Product Management Leader and Technical Consultant, payments</span><em>Senior colleague, October 2022</em></figcaption></figure><figure class="quote "><blockquote><p>Her rich experience as a trainer and ability to execute tasks helped us a lot in our time sensitive projects. She’s an innovative thinker and problem solver!</p></blockquote><figcaption><b>Ethan Duan</b><span>People Operations, Safety, Compliance and Risk Management</span><em>Worked with Ananya on the same team, September 2021</em></figcaption></figure><figure class="quote "><blockquote><p>Ananya herself displayed resilience and bounced back to “cross the goal-line.”</p></blockquote><figcaption><b>Maurice “Mo” Cayer, Ph.D.</b><span>HR, leadership and organisational development consultant and educator</span><em>Ananya’s MA thesis advisor, July 2022</em></figcaption></figure><figure class="quote "><blockquote><p>She is a gifted yoga instructor &amp; facilitator who brings compassion, clarity, and focus to any team or project.</p></blockquote><figcaption><b>Kailee Weir</b><em>LinkedIn recommendation, October 2021</em></figcaption></figure>
+    </div>
+    <p class="note fine">Quotes are taken from public LinkedIn recommendations, shortened where marked, with the writers' names and roles as shown there.</p>
   </div>
 </section>
   </div>
@@ -545,6 +667,10 @@ footer strong{color:#fff}
           <div class="field"><label for="c-org">Organisation</label><input id="c-org" name="org" autocomplete="organization"></div>
           <div class="field"><label for="c-interest">What do you need a quote for?</label><select id="c-interest" name="interest"></select></div>
           <div class="field"><label for="c-msg">What is happening in your organisation?</label><textarea id="c-msg" name="msg" required></textarea><p class="hint">Two or three sentences is enough.</p></div>
+          <input type="text" name="_honey" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+          <input type="hidden" name="_subject" value="New AERA quote request">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
           <p class="error" id="contact-error" role="alert"></p>
           <button class="btn btn-light" type="submit">Request a quote</button>
         </form>
@@ -592,7 +718,8 @@ footer strong{color:#fff}
    FORM_ENDPOINT: optional form-service URL (for example Formspree) that accepts a POST.
    While both are empty the form prepares a message the visitor can copy. */
 var CONTACT_EMAIL = "ananyakhatri3@gmail.com";
-var FORM_ENDPOINT = "";
+(function(){var b=document.getElementById("mit-btn");if(b)b.href="mailto:ananyakhatri3@gmail.com?subject="+encodeURIComponent("Applied data science portfolio request");})();
+var FORM_ENDPOINT = "https://formsubmit.co/ajax/ananyakhatri3@gmail.com";
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
@@ -846,7 +973,7 @@ cf.addEventListener("submit",function(e){
     var mb=document.getElementById("mail-btn");if(CONTACT_EMAIL&&copy){mb.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("AERA quote request from "+name)+"&body="+encodeURIComponent(body);mb.hidden=false;}
     sent.setAttribute("tabindex","-1");sent.focus();
   }
-  var fallback="Copy the message below and write to us directly"+(CONTACT_EMAIL?" at "+CONTACT_EMAIL:"")+".";
+  var fallback="Copy the message below and email it to us"+(CONTACT_EMAIL?" at "+CONTACT_EMAIL:"")+".";
   if(FORM_ENDPOINT){
     fetch(FORM_ENDPOINT,{method:"POST",body:new FormData(cf),headers:{"Accept":"application/json"}}).then(function(r){
       if(r.ok)done("Thank you. Your message is with us.","We reply within two working days.",false);
@@ -871,7 +998,7 @@ document.getElementById("copy-btn").addEventListener("click",function(){
   var sidebar=document.getElementById("sidebar"), btn=document.getElementById("menubtn"), scrim=document.getElementById("scrim");
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var current=null;
-  var TITLES={home:"AERA Consulting",services:"Services | AERA Consulting",work:"Case studies | AERA Consulting",about:"About | AERA Consulting",contact:"Request a quote | AERA Consulting"};
+  var TITLES={home:"AERA Consulting",services:"Services | AERA Consulting",work:"Case studies | AERA Consulting",about:"About | AERA Consulting",clients:"Clients | AERA Consulting",approach:"How we work | AERA Consulting",contact:"Request a quote | AERA Consulting"};
   function setMenu(open){
     sidebar.classList.toggle("open",open);
     btn.setAttribute("aria-expanded",open?"true":"false");
@@ -890,7 +1017,7 @@ document.getElementById("copy-btn").addEventListener("click",function(){
       current=page;
       var name=page.getAttribute("data-name");
       links.forEach(function(a){if(a.getAttribute("data-page")===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-      document.title=TITLES[name]||document.title;
+      document.title=TITLES[name]||document.title;document.body.classList.toggle('is-home',name==='home');
       window.dispatchEvent(new Event("resize"));
     }
     var first=page.querySelector("section, .hero");
